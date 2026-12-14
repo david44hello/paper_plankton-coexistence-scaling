@@ -34,5 +34,5 @@ A quick smoke test is available via `python3 replay.py --test`. No GPU or networ
 ## Links
 
 - **GitHub (durable repository root):** https://github.com/david44hello/paper_plankton-coexistence-scaling
-- **Zenodo (durable all-versions Concept DOI):** _updating upon Zenodo publication_
-- **Hexagon (durable unversioned URL):** _updating upon Hexagon submission_
+- **Zenodo (durable all-versions Concept DOI):** https://doi.org/10.5281/zenodo.25173703
+- **Hexagon (durable unversioned URL):** https://hexagonmath.org/2612.01904
