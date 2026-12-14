@@ -1,13 +1,13 @@
-# Exact Scaling, Complex-Analyticity Phase Transition, and Global Periodic Realization of Multispecies Coexistence
+# Liebig's Law Breaks the Exponential Bottleneck in the Paradox of the Plankton
 
 **Author:** Dave Goel (ORCID: 0009-0008-7568-1943)  
-**Version:** `v1.02` (December 13, 2026)  
+**Version:** `v1.03` (December 13, 2026)  
 **Copyright:** All rights reserved.
 
 ## Contents
 
-- `paper_S020_v1.02_344eebf3.pdf` — Frozen standalone preprint PDF (23 pages, `v1.02`).
-- `paper_S020_v1.02.tex` — Standalone LaTeX source reproducing `paper_S020_v1.02_344eebf3.pdf` identically (`pdftotext` verified).
+- `paper_S020_v1.03_86954160.pdf` — Frozen standalone preprint PDF (23 pages, `v1.03`).
+- `paper_S020_v1.03.tex` — Standalone LaTeX source reproducing `paper_S020_v1.03_86954160.pdf` identically (`pdftotext` verified).
 - `competition-replay-v1.tar.gz` — Self-contained offline numerical reproducibility supplement (28 verified files + `SHA256SUMS`), reproducing all 8 reference tables/JSON certificates byte-for-byte on CPU.
 - `SHA256SUMS.txt` — SHA-256 integrity checksums for all release artifacts.
 
