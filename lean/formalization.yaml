@@ -1,0 +1,176 @@
+version: v0.4
+project:
+  name: Exact Monod moment-box law, strict-convexity optimum, and endogenous invasion ceilings
+  description: >-
+    Lean proves MonodBox.monod_box_strict_convexity_and_invasion_ceilings,
+    formalizing the full unconditional Section 2 core — Theorem 2.1(1)-(2)
+    (lines 225-252, Eqs. (1)-(4)) and Theorem 2.2 (lines 277-289, Eqs.
+    (5)-(6)) — of Liebig's Law Breaks the Exponential Bottleneck in the
+    Paradox of the Plankton. The compared statement in RegistryChallenge.lean
+    imports only Mathlib and uses zero custom definitions, zero custom
+    interface structures, and zero custom axioms. The proof in
+    RegistrySolution.lean privately imports only the three unconditional
+    Section 2 theorem modules PlanktonZolotarev.Theorems.T01_MonodBoxExact,
+    T02_StrictConvexityOptimum, and T03_InvasionCeilings (backed by Core.Basic
+    and Engines.RationalChebyshev, with zero conditional interfaces). For
+    resource bounds 0 < a < b with hyperbolic half-span L = (1/2) ln(b / a)
+    and S >= 1 species having distinct positive half-saturation traits K_i,
+    hyperbolic coordinates theta_i = (1/2) ln((K_i + b) / (K_i + a)), Monod
+    moment hull M_S = conv {r |-> (r / (K_i + r)) : r in [a, b]}, and
+    rational-Chebyshev box weights A_i(theta) = (2 / d_i) prod_{j != i}
+    coth(|theta_i - theta_j| / 2): (1) proves the hyperbolic range identity,
+    the exact if-and-only-if inscribed-box law (exists m in M_S, m + prod
+    [-eps_i, eps_i] subset M_S) <-> sum A_i(theta) eps_i <= 1, exact inscribed
+    cube radius (sum A_i(theta))^-1, and coincident-trait zero-radius
+    collapse; (2) proves strict convexity of C_alpha(theta) = sum alpha_i
+    A_i(theta) on the open ordered simplex Delta_L, existence and uniqueness
+    of the reflection-symmetric global minimizer theta* (theta*_i +
+    theta*_{rev i} = L) of C(theta), and differentiability with two-sided
+    gradient tangent enclosure C(theta) - L sum |d_i C(theta)| <= C(theta*)
+    <= C(theta); and (3) proves the single-species leave-one-out invasion
+    ceiling |m^(k)_k - m_k| <= 2 / A_k(theta) and the tighter zero-S-factor
+    opposite-sign bound r <= 2 / (A_i(theta) + A_j(theta)) for every even i
+    and odd j. Theorem 2.3 (relative/Hill/Stieltjes extensions), Theorem 3.1
+    (Pfaffian volume & elliptic rate), Theorems 4.1-4.2 (periodic chemostat
+    ODE/Poincare/IFT realizations), Theorems 5.1-5.3 (multi-resource phase
+    transitions), Theorem 6.1 (Droop quota boundary), Section 7 / Appendix A
+    numerical certificates, and the 14 separate PlanktonZolotarev declarations
+    remain outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [q-bio.PE, math.CA, math.OC]
+  msc2020: [92D25, 41A20, 52A40]
+sources:
+- title: Liebig's Law Breaks the Exponential Bottleneck in the Paradox of the Plankton
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25173703
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25173703
+  relationship: formalizes
+  note: >-
+    Public v1.03 TeX (paper_S020_v1.03.tex at main / v1.03 commit
+    5a0e2b2a9ad8272aad19efab9847fba9e2faca6f, 1,113 lines; also posted at
+    https://hexagonmath.org/2612.01904), Section 2 Theorem 2.1(1)-(2) (lines
+    225-252, Eqs. (1)-(4)) and Theorem 2.2 (lines 277-289, Eqs. (5)-(6)).
+- title: The Paradox of the Plankton
+  authors: [G. E. Hutchinson]
+  id: 10.1086/282171
+  type: paper
+  location: https://doi.org/10.1086/282171
+  relationship: background
+  note: Foundational formulation of the paradox of the plankton.
+- title: Competitive Exclusion
+  authors: [Robert A. Armstrong, Richard McGehee]
+  id: 10.1086/283553
+  type: paper
+  location: https://doi.org/10.1086/283553
+  relationship: background
+  note: Foundational coexistence theory under fluctuating resources with nonlinear functional responses.
+- title: Polynomials and Polynomial Inequalities
+  authors: [Peter Borwein, Tamás Erdélyi]
+  id: 10.1007/978-1-4612-0793-1
+  type: book
+  location: https://doi.org/10.1007/978-1-4612-0793-1
+  relationship: background
+  note: Background on rational Chebyshev functions and finite Blaschke equioscillation.
+- title: Biodiversity of plankton by species oscillations and chaos
+  authors: [Jef Huisman, Franz J. Weissing]
+  id: 10.1038/46540
+  type: paper
+  location: https://doi.org/10.1038/46540
+  relationship: background
+  note: Background on multi-resource plankton coexistence via oscillations and chaos.
+related_formalizations:
+- id: lean/PlanktonZolotarev/Theorems/T01_MonodBoxExact.lean
+  relationship: extends
+  note: >-
+    Unifies t01_monod_box_exact_characterization,
+    t02_strict_convexity_unique_symmetric_optimum, and
+    t03_endogenous_invasion_ceilings directly over pure Mathlib types with
+    zero custom definitions in RegistryChallenge.lean, privately importing
+    only those three unconditional Section 2 theorem modules for the proof.
+status:
+  completeness: partial
+  scope: >-
+    MonodBox.monod_box_strict_convexity_and_invasion_ceilings alone is
+    compared. The compared statement in RegistryChallenge.lean imports only
+    Mathlib and uses zero custom definitions, zero custom interface
+    structures, and zero custom axioms. RegistrySolution.lean imports Mathlib
+    plus only the three unconditional Section 2 theorem modules (T01-T03,
+    backed by Core.Basic and Engines.RationalChebyshev) in PlanktonZolotarev,
+    with zero conditional interfaces. RegistryChallenge contains one
+    intentional comparison placeholder. The solution and supporting library
+    have no open proofs or custom axioms. The 14 separate declarations of
+    PlanktonZolotarev (12 theorem targets and 2 non-vacuity witnesses) are
+    separate and outside the comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini developed the supporting
+      PlanktonZolotarev library and authored, proved, and packaged the
+      MonodBox.monod_box_strict_convexity_and_invasion_ceilings target.
+      Separate Google Gemini and OpenAI Codex sessions independently reviewed
+      the statement, scope, and package and verified the proofs. No human
+      review is claimed.
+fidelity:
+  divergences: >-
+    The compared theorem MonodBox.monod_box_strict_convexity_and_invasion_ceilings
+    formalizes the full unconditional Section 2 core — Theorem 2.1(1)-(2)
+    (lines 225-252, Eqs. (1)-(4)) and Theorem 2.2 (lines 277-289, Eqs.
+    (5)-(6)) — in the public v1.03 TeX paper_S020_v1.03.tex at main / v1.03
+    commit 5a0e2b2a9ad8272aad19efab9847fba9e2faca6f. All three parts are
+    stated verbatim over pure Mathlib definitions without custom interfaces:
+    exact hyperbolic range identity, exact if-and-only-if Monod moment-box
+    characterization sum A_i(theta) eps_i <= 1, exact cube radius
+    (sum A_i(theta))^-1, coincident-trait zero-radius collapse, strict
+    convexity of C_alpha(theta) on Delta_L, unique reflection-symmetric global
+    minimizer theta* with two-sided gradient tangent enclosure, single-species
+    leave-one-out invasion ceiling |m^(k)_k - m_k| <= 2 / A_k(theta), and
+    zero-S-factor opposite-sign minimum invasion bound r <= 2 / (A_i(theta) +
+    A_j(theta)). Theorem 2.3 (relative/Hill/Stieltjes extensions), Theorem 3.1
+    (Pfaffian volume & elliptic capacity rate), Theorems 4.1-4.2 (periodic
+    chemostat ODE/Poincare/IFT realizations), Theorems 5.1-5.3 (multi-resource
+    smooth vs Liebig phase transitions), Theorem 6.1 (Droop quota boundary),
+    Section 7 / Appendix A numerical certificates, and the 14 separate
+    declarations in PlanktonZolotarev remain outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  - OpenAI Codex
+  notes: >-
+    Independent sessions checked all three parts of
+    MonodBox.monod_box_strict_convexity_and_invasion_ceilings against public
+    v1.03 TeX lines 225-252 and 277-289 and printed PDF Eqs. (1)-(6).
+    RegistryChallenge.lean imports only Mathlib with zero custom definitions;
+    RegistrySolution.lean privately imports only the three unconditional
+    Section 2 theorem modules T01-T03 (backed by Core.Basic and
+    Engines.RationalChebyshev).
+alignment:
+  namespace: MonodBox
+  statements:
+  - source: >-
+      (1) For 0 < a < b and distinct K_1, ..., K_S > 0, the Monod range obeys
+      f_i(b) - f_i(a) = 2 sinh(theta_i) sinh(L - theta_i) / sinh(L) (Eq. (1)),
+      an axis-parallel box m + prod [-eps_i, eps_i] fits inside the Monod
+      moment hull M_S for some m in M_S iff sum A_i(theta) eps_i <= 1 (Eqs.
+      (2)-(3)), the largest inscribed cube has radius 1 / sum A_i(theta), and
+      coincident traits force radius zero (Theorem 2.1(1)). (2) For positive
+      weights alpha_i > 0, C_alpha(theta) = sum alpha_i A_i(theta) is strictly
+      convex on Delta_L = {0 < theta_{S-1} < ... < theta_0 < L}, C(theta) has
+      a unique reflection-symmetric global minimizer theta* (theta*_i +
+      theta*_{rev i} = L), and C(theta) - L sum |d_i C(theta)| <= C(theta*) <=
+      C(theta) for every theta in Delta_L (Theorem 2.1(2), Eq. (4)). (3) Every
+      leave-one-out realization m^(k) in M_S matching m in M_S on j != k obeys
+      |m^(k)_k - m_k| <= 2 / A_k(theta) (Eq. (5)), and for S >= 2 any positive
+      invasion floor r <= m^(k)_k - m_k satisfies r <= 2 / (A_i(theta) +
+      A_j(theta)) for every even i and odd j (Theorem 2.2, Eq. (6)).
+    lean: MonodBox.monod_box_strict_convexity_and_invasion_ceilings
+    module: RegistryChallenge
+    status: proved

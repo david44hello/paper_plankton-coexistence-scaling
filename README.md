@@ -1,38 +1,15 @@
-# Liebig's Law Breaks the Exponential Bottleneck in the Paradox of the Plankton
+# Exact Monod moment-box law, strict-convexity optimum, and endogenous invasion ceilings
 
-**Author:** Dave Goel (ORCID: 0009-0008-7568-1943)  
-**Version:** `v1.03` (December 13, 2026)  
-**Copyright:** All rights reserved.
+The compared statement uses only Mathlib definitions, zero custom definitions, zero custom interface structures, and zero custom axioms, and its proof uses zero custom axioms and imports only Mathlib together with the unconditional Section 2 theorem modules of `PlanktonZolotarev`. Lean proves the exact hyperbolic range identity, the exact if-and-only-if Monod moment-box characterization `∑ A_i(θ) ε_i ≤ 1`, the exact inscribed cube radius `(∑ A_i(θ))⁻¹`, strict convexity of weighted hyperbolic box costs `C_α(θ)` on the open ordered simplex `Δ_L`, existence and uniqueness of the reflection-symmetric global minimizer `θ*` with two-sided gradient tangent enclosure, and the single-species and opposite-sign endogenous invasion ceilings, formalizing the full unconditional Section 2 core ([Theorem 2.1(1)–(2) and Theorem 2.2](https://doi.org/10.5281/zenodo.25173703), also posted on [Hexagon](https://hexagonmath.org/2612.01904)).
 
-## Contents
+| Component | Verified result |
+|---|---|
+| Exact Monod moment-box law (Theorem 2.1(1), Eqs. (1)–(3), lines 225–245) | Exact hyperbolic range identity `f(b) - f(a) = 2 sinh(θ) sinh(L - θ) / sinh(L)`, exact iff inscribed-box law `(∃ m ∈ M_S, m + ∏ [-ε_i, ε_i] ⊆ M_S) ↔ ∑ A_i(θ) ε_i ≤ 1`, exact inscribed cube radius `(∑ A_i(θ))⁻¹`, and zero-radius collapse when two traits coincide. |
+| Strict convexity & unique symmetric optimum (Theorem 2.1(2), Eq. (4), lines 246–252) | Every positively weighted hyperbolic box cost `C_α(θ) = ∑ α_i A_i(θ)` is strictly convex on `Δ_L = {0 < θ_{S-1} < … < θ_0 < L}`; `C(θ)` attains a unique global minimizer `θ* ∈ Δ_L` satisfying `θ*_i + θ*_{rev i} = L` and the two-sided gradient tangent enclosure `C(θ) - L ∑ \|∂_i C(θ)\| ≤ C(θ*) ≤ C(θ)`. |
+| Endogenous invasion ceilings (Theorem 2.2, Eqs. (5)–(6), lines 277–289) | Every leave-one-out realization `m^{(k)} ∈ M_S` matching `m ∈ M_S` on `j ≠ k` satisfies `\|m^{(k)}_k - m_k\| ≤ 2 / A_k(θ)`, and for `S ≥ 2` any uniform positive invasion floor `r ≤ m^{(k)}_k - m_k` obeys the zero-`S`-factor opposite-sign bound `r ≤ 2 / (A_i(θ) + A_j(θ))` for every even `i` and odd `j`. |
 
-- `paper_S020_v1.03_86954160.pdf` — Frozen standalone preprint PDF (23 pages, `v1.03`).
-- `paper_S020_v1.03.tex` — Standalone LaTeX source reproducing `paper_S020_v1.03_86954160.pdf` identically (`pdftotext` verified).
-- `competition-replay-v1.tar.gz` — Self-contained offline numerical reproducibility supplement (28 verified files + `SHA256SUMS`), reproducing all 8 reference tables/JSON certificates byte-for-byte on CPU.
-- `SHA256SUMS.txt` — SHA-256 integrity checksums for all release artifacts.
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-## Reproducing All Certificates Offline
+The sole comparison covers `MonodBox.monod_box_strict_convexity_and_invasion_ceilings` (the full unconditional Section 2 core — Theorems 2.1(1)–(2) and 2.2 — in the [public `v1.03` TeX](https://github.com/david44hello/paper_plankton-coexistence-scaling/blob/5a0e2b2a9ad8272aad19efab9847fba9e2faca6f/paper_S020_v1.03.tex), lines 225–252 and 277–289, Eqs. (1)–(6)). Relative-perturbation / Hill / Stieltjes extensions (Theorem 2.3), feasibility volume, closed-form Pfaffian identity, and elliptic capacity rate asymptotics (Theorem 3.1), periodic chemostat ODE / Poincaré / IFT realizations (Theorems 4.1–4.2), multi-resource smooth vs. Liebig phase transitions (Theorems 5.1–5.3), Droop internal-quota boundaries (Theorem 6.1), and certified numerical tables and empirical atlas checks (Section 7, Appendix A) remain outside it. The [supporting library](lean/CLAIM_MAP.tsv) contains 14 separate declarations in `PlanktonZolotarev` (12 theorem targets `T01`–`T12` and 2 concrete non-vacuity witnesses).
 
-Extract `competition-replay-v1.tar.gz` in a writable directory and run:
-
-```sh
-tar -xzf competition-replay-v1.tar.gz
-cd competition-replay-v1
-sha256sum -c SHA256SUMS
-python3 replay.py --workers 8
-```
-
-A quick smoke test is available via `python3 replay.py --test`. No GPU or network account is required.
-
-### Module & Precision Overview (Inside `competition-replay-v1.tar.gz`)
-
-- `geometry.py` — 1536-bit Arb (`python-flint`) ball arithmetic certifying all 24 single-resource optimal cube radii `R_S(rho)` (`< 10^-36` relative width, 40 optimizations), Hill Type III (`h=2`) optima, relative ceilings, 128 exact hyperbolic Pfaffian feasibility volumes (`S=1..32`, `rho in {2,10,100,1000}`), and empirical marine phytoplankton ceilings on the CC0 Edwards–Klausmeier–Litchman (2015) tables (`inputs/Table1.csv`–`Table3.csv`).
-- `validated.py` & `CYCLE_METHOD.md` — 200-bit Arb validated 22nd-order Taylor interval ODE integrator (96 subintervals per branch) + Grönwall/Banach contraction mapping theorem certifying all 127/127 periodic coexistence orbits (118 constant-dilution + 9 simultaneous full & leave-one-out variable-dilution cases), Floquet spectral gaps, and point-centered uniform parameter balls.
-- `multi.py` — 512-bit Arb ball arithmetic certifying all 16 multi-resource Liebig `2^d`-corner parity cubes (`d=2` up to `S=1000`, `d=3` up to `S=256`), smooth co-limitation off-diagonal crosstalk evaluations, and 20 discrete two-resource finite-hull LP brackets.
-- `compare.py`, `stress.py`, & `sweep.cu` — Double-resolution RK4 verification of all 23,160 endogenous Huisman–Weissing 3-resource community runs and 7,680 periodic-chemostat basin starts (zero step-size classification changes).
-
-## Links
-
-- **GitHub (durable repository root):** https://github.com/david44hello/paper_plankton-coexistence-scaling
-- **Zenodo (durable all-versions Concept DOI):** https://doi.org/10.5281/zenodo.25173703
-- **Hexagon (durable unversioned URL):** https://hexagonmath.org/2612.01904
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

@@ -1,0 +1,17 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import PlanktonZolotarev.Core.Basic
+public import PlanktonZolotarev.Theorems.T01_MonodBoxExact
+public import PlanktonZolotarev.Theorems.T02_StrictConvexityOptimum
+public import PlanktonZolotarev.Theorems.T03_InvasionCeilings
+public import PlanktonZolotarev.Theorems.T04_RelativeAndHill
+public import PlanktonZolotarev.Theorems.T05_VolumeSandwichPfaffian
+public import PlanktonZolotarev.Theorems.T06_EllipticCapacityRate
+public import PlanktonZolotarev.Theorems.T07_ConstantDilutionGAS
+public import PlanktonZolotarev.Theorems.T08_LeaveOneOutGAS
+public import PlanktonZolotarev.Theorems.T09_AdditiveMultiplicativeScaling
+public import PlanktonZolotarev.Theorems.T10_SmoothCoLimitationSU
+public import PlanktonZolotarev.Theorems.T11_LiebigPowerLaw
+public import PlanktonZolotarev.Theorems.T12_DroopQuotaBoundary
+public import PlanktonZolotarev.NonVacuity

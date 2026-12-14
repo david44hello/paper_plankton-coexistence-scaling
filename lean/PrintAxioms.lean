@@ -1,0 +1,21 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import PlanktonZolotarev
+public import RegistrySolution
+
+#print axioms MonodBox.monod_box_strict_convexity_and_invasion_ceilings
+#print axioms PlanktonZolotarev.t01_monod_box_exact_characterization
+#print axioms PlanktonZolotarev.t02_strict_convexity_unique_symmetric_optimum
+#print axioms PlanktonZolotarev.t03_endogenous_invasion_ceilings
+#print axioms PlanktonZolotarev.t04_relative_perturbation_and_hill_stieltjes
+#print axioms PlanktonZolotarev.t05_volume_sandwich_and_pfaffian_identity
+#print axioms PlanktonZolotarev.t06_elliptic_capacity_rate_and_asymptotics
+#print axioms PlanktonZolotarev.t07_constant_dilution_periodic_realization_core
+#print axioms PlanktonZolotarev.t08_leave_one_out_symmetrization_and_goh_volterra
+#print axioms PlanktonZolotarev.t09_additive_multiplicative_regime_separation
+#print axioms PlanktonZolotarev.t10_smooth_colimitation_and_kooijman_su_polystrip
+#print axioms PlanktonZolotarev.t11_liebig_zero_log_loss_power_law
+#print axioms PlanktonZolotarev.t12_droop_jensen_kantorovich_box_boundary
+#print axioms PlanktonZolotarev.nv_cyclicPfaffianInput
+#print axioms PlanktonZolotarev.nv_potentialBounds
