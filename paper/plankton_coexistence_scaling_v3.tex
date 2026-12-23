@@ -14,7 +14,7 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepgfplotslibrary{fillbetween}
-\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!70!black]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue]{hyperref}
 \hypersetup{
   pdftitle={Liebig's Law Breaks the Exponential Bottleneck in the Paradox of the Plankton},
   pdfauthor={Dave Goel}
@@ -63,19 +63,32 @@
 \subjclass[2020]{Primary 92D25, 34C25, 41A20; Secondary 92D40, 52A38, 37N25}
 \keywords{Paradox of the plankton, periodic chemostat, Monod moment space, Zolotarev capacity, complex-analyticity phase transition, Liebig's law of the minimum, Droop internal quota}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
 
 \vspace{-1.4em}
 \begin{center}
-\small First version: December 13, 2026. This version: December 13, 2026.
+\small \href{https://doi.org/10.5281/zenodo.25173704}{December 13, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/GSZDR.PVYJQ}{mathpreprints.org/GSZDR.PVYJQ}
 \end{center}
 \vspace{0.6em}
 
 \begin{abstract}
-We resolve three quantitative problems at the core of Hutchinson's \emph{Paradox of the Plankton}, periodic chemostat theory, and multi-resource competition. First, for $S$ species with distinct Monod half-saturation constants competing on a resource fluctuating in $[a,b]$ ($\rho=b/a>1$), we prove an exact box criterion $\sum_{i=1}^S A_i\epsilon_i\le 1$, strict convexity of $\sum A_i$, invasion bounds $|u_k|\le 2/A_k$, an exact Pfaffian feasibility volume, and the sharp elliptic rate $I(\rho)$ governing exponential width and super-exponential volume collapse. Second, for arbitrary $S\ge 2$ and every interior moment, we construct globally attracting periodic coexistence orbits at constant dilution (persisting on an open ball under fixed input) and simultaneous leave-one-out global attraction under periodic dilution. Third, on $d\ge 2$ fluctuating resources, we prove a four-regime complex-analyticity phase transition separating smooth co-limitation (including Kooijman's parallel Synthesizing Unit) from Liebig's zero-log-loss power law $\Theta(S^{-d/(d-1)})$, alongside a Droop quota boundary, interval certifications, phytoplankton ceilings, and dynamical tests.
+We resolve three quantitative problems at the core of Hutchinson's \emph{Paradox of the Plankton}, periodic chemostat theory, and multi-resource competition. First, for $S$ species with distinct Monod half-saturation constants competing on a resource fluctuating in $[a,b]$ ($\rho=b/a>1$), we prove an exact box criterion $\sum_{i=1}^S A_i\epsilon_i\le 1$, strict convexity of $\sum A_i$, invasion bounds $|u_k|\le 2/A_k$, an exact Pfaffian feasibility volume, and the sharp elliptic rate $I(\rho)$ governing exponential width and super-exponential volume collapse. Second, for arbitrary $S\ge 2$ and every interior moment, we construct globally attracting periodic coexistence orbits at constant dilution (persisting on an open ball under fixed input) and simultaneous leave-one-out global attraction under periodic dilution. Third, on $d\ge 2$ fluctuating resources, we prove a four-regime complex-analyticity phase transition separating smooth co-limitation (including Kooijman's parallel Synthesizing Unit) from Liebig's zero-log-loss power law $\Theta(S^{-d/(d-1)})$, alongside a Droop quota boundary, interval certifications, phytoplankton ceilings, and dynamical tests.\footnotemark[2]
 \end{abstract}
+{\renewcommand{\footnotesize}{\fontsize{5.8}{6.6}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_plankton-coexistence-scaling/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-14, 02:27 UTC} --- v1.02: \href{https://doi.org/10.5281/zenodo.25173704}{doi:10.5281/zenodo.25173704} (latest \href{https://doi.org/10.5281/zenodo.25173703}{25173703}) $\cdot$ \href{https://github.com/david44hello/paper_plankton-coexistence-scaling/tree/v1.02}{GitHub v1.02} $\cdot$ \href{https://hexagonmath.org/2612.01904}{Hexagon 2612.01904}
+\item \textbf{2026-12-14, 03:21 UTC} --- v1.03: \href{https://doi.org/10.5281/zenodo.25174751}{doi:10.5281/zenodo.25174751} $\cdot$ \href{https://github.com/david44hello/paper_plankton-coexistence-scaling/tree/v1.03}{GitHub v1.03}
+\item \textbf{2026-12-17, 21:46 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25349099}{doi:10.5281/zenodo.25349099}
+\item \textbf{2026-12-23, 14:50 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25569053}{doi:10.5281/zenodo.25569053} $\cdot$ \href{https://github.com/david44hello/paper_plankton-coexistence-scaling/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_plankton-coexistence-scaling/tree/v2.01/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). All 1 checked statements (one unified pure-Mathlib theorem establishing the Section~2 core for points of the Monod moment hull: Theorem~2.1 parts~(1)--(2) (the hyperbolic range identity, exact if-and-only-if inscribed-box law, exact inscribed cube radius and coincident-trait collapse, strict convexity on the ordered simplex, unique reflection-symmetric minimizer, and two-sided gradient tangent enclosure) and~Theorem~2.2 (both endogenous invasion ceilings)) are proved unconditionally using only Lean's three standard axioms. The passage from population-dynamics trajectories to the Monod moment hull, Theorems~2.3, 3.1, 4.1, 4.2, 5.1--5.3, and~6.1, certified numerical tables and empirical atlas checks of~Section~7 and Appendix~A, and the 14 separate supporting Lean declarations outside this single compared statement are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \section{Introduction and Summary of Main Results}
 \label{sec:intro}
@@ -869,7 +882,7 @@ At $d = 2, S = 1000$, the certified Liebig radius is $1.92 \times 10^{-7}$ where
 \FloatBarrier
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
 
